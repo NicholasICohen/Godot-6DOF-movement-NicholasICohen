@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3 uid="uid://v2hsb4qpbc6h"]
+
+[ext_resource type="Texture2D" uid="uid://c8q7xgpfoxxwa" path="res://Assets/Yoinked/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="1_hoyvn"]
+[ext_resource type="Texture2D" uid="uid://clf2i6378olnx" path="res://Assets/Textures/dev/grids/Dark/texture_07.png" id="2_fyy7j"]
+[ext_resource type="PackedScene" uid="uid://t1nvvjwg47ey" path="res://Scenes/Characters/six_dof_character.tscn" id="3_61r2k"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_era04"]
+panorama = ExtResource("1_hoyvn")
+
+[sub_resource type="Sky" id="Sky_w042t"]
+sky_material = SubResource("PanoramaSkyMaterial_era04")
+
+[sub_resource type="Environment" id="Environment_2j8n5"]
+background_mode = 2
+sky = SubResource("Sky_w042t")
+ambient_light_source = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0pdbe"]
+albedo_texture = ExtResource("2_fyy7j")
+uv1_triplanar = true
+
+[node name="Node3D" type="Node3D"]
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World"]
+environment = SubResource("Environment_2j8n5")
+
+[node name="Terrain" type="Node3D" parent="World"]
+
+[node name="CSGs" type="Node3D" parent="World/Terrain"]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="World/Terrain/CSGs"]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/Terrain/CSGs/CSGCombiner3D"]
+size = Vector3(10, 1, 10)
+material = SubResource("StandardMaterial3D_0pdbe")
+
+[node name="SixDOFCharacter" parent="World" instance=ExtResource("3_61r2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
